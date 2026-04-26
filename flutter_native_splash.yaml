@@ -1,0 +1,23 @@
+flutter_native_splash:
+  color: "#FFFFFF"  ##====================================[REQUIRED]==========
+  color_dark: "#171717"
+  image:                assets/images/news_logo (1).png
+  image_dark:          assets/images/news_logo.png
+  branding:      assets/images/news_branding (1).png
+  branding_dark: assets/images/news_branding.png
+  fullscreen: true                # default false
+
+  #! ANDROID 12+ configuration:
+  android_12:
+    # background color
+    color: "#FFFFFF"
+    color_dark: "#171717"
+    image: assets/images/news_logo (1).png
+    image_dark: assets/images/news_logo.png
+    # center-logo background color
+    icon_background_color: "#FFFFFF"
+    icon_background_color_dark: "#171717"
+    # branding:
+    # The branding image dimensions must be 800x320 px.
+    branding:      assets/images/news_branding (1).png
+    branding_dark: assets/images/news_branding.png
