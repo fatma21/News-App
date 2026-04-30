@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
 import 'package:news/ui/home_screens/provider/home_screen_provider.dart';
+import 'package:news/ui/home_screens/search_screen/provider/search_cubit.dart';
+import 'package:news/ui/home_screens/search_screen/search_screen.dart';
 import 'package:news/ui/home_screens/widgets/tab_viewer_widget.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/AppRoutes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../data/data_source/news_remote_data_source.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,7 +24,17 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.searchScreen);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => SearchCubit(
+                      NewsRemoteDataSource(client: http.Client()),
+                    ),
+                    child: const SearchScreen(),
+                  ),
+                ),
+              );
             },
             icon: const Icon(Icons.search),
           ),

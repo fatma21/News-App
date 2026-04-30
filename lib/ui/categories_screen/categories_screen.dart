@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
 import 'package:news/core/theme/app_colors.dart';
 import 'package:news/ui/categories_screen/widgets/category_card.dart';
@@ -10,6 +11,8 @@ import '../../data/data_source/news_remote_data_source.dart';
 import '../../data/providers/settings_provider.dart';
 import '../home_screens/home_screen.dart';
 import '../home_screens/provider/home_screen_provider.dart';
+import '../home_screens/search_screen/provider/search_cubit.dart';
+import '../home_screens/search_screen/search_screen.dart';
 
 class CategoriesScreen extends StatelessWidget {
   CategoriesScreen({super.key});
@@ -25,7 +28,17 @@ class CategoriesScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.searchScreen);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => SearchCubit(
+                      NewsRemoteDataSource(client: http.Client()),
+                    ),
+                    child: const SearchScreen(),
+                  ),
+                ),
+              );
             },
             icon: const Icon(Icons.search),
           ),
